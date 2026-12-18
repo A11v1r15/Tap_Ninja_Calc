@@ -158,11 +158,6 @@ function start() {
 	equipmentStorage0.append(equipmentStorage1);
 	equipmentTable.append(totalEquipment).append(equipmentStorage0);
 
-	currencies.forEach(currency => {
-		$("#storage" + currency).val(localStorageGetItem("storage" + currency, 0));
-		$("#storageTab" + currency).val(localStorageGetItem("storage" + currency, 0));
-	})
-
 	let tintTable = $("<tbody></tbody>");
 	let header1 = $("<tr class='header'><th>Skin</th><th>17500000 Enemies</th><th>250 Challenges</th><th>25000 Amber</th><th>150 Dungeon</th></tr>");
 	let header2 = $("<tr class='header'><th>Skin</th><th>25000000 Enemies</th><th>350 Challenges</th><th>35000 Amber</th><th>200 Dungeon</th></tr>");
@@ -268,13 +263,19 @@ function start() {
 	let str9  = $("<td class='Medal'><div class='Cell'><input type='number' min='0' max='9999999' id='storageTabMedal' onchange='onChangeStorageTab()' title='Medal'><div class='LocalizedLabel' id='labelStorageTabMedal'>NaN</div></div></td>");
 	let str10 = $("<td class='Experience'><div class='Cell'><input type='number' min='0' max='9999999' id='storageTabExperience' onchange='onChangeStorageTab()' title='Experience'><div class='LocalizedLabel' id='labelStorageTabExperience'>NaN</div></div></td>");
 	let str11 = $("<td class='Zen'><div class='Cell'><input type='number' min='0' max='9999999' id='storageTabZen' onchange='onChangeStorageTab()' title='Zen'><div class='LocalizedLabel' id='labelStorageTabZen'>NaN</div></div></td>");
+	let str12 = $("<td class='Zen' hidden><div class='Cell'><input type='number' min='0' max='9999999' id='storageZen' onchange='onChangeStorageTab()' title='Zen'><div class='LocalizedLabel' id='labelStorageZen'>NaN</div></div></td>");
 	let strow0 = $("<tr></tr>");
 	strow0.append(str0).append(str1).append(str2).append(str3);
 	let strow1 = $("<tr></tr>");
 	strow1.append(str4).append(str5).append(str6).append(str7);
 	let strow2 = $("<tr class='header	'></tr>");
-	strow2.append(str8).append(str9).append(str10).append(str11);
+	strow2.append(str8).append(str9).append(str10).append(str11).append(str12);
 	storageTable.append(strow0).append(strow1).append(strow2);
+
+	currencies.forEach(currency => {
+		$("#storageTab" + currency).val(localStorageGetItem("storage" + currency, 0));
+		$("#storage" + currency).val(localStorageGetItem("storage" + currency, 0));
+	})
 
 	$("#tintTable .header").eq(0).children().eq(1).text((10000000).toLocaleString() + " Enemies");
 	$("#tintTable .header").eq(0).children().eq(3).text((15000).toLocaleString() + " Amber ");
@@ -549,19 +550,21 @@ function onChangeEquipmentBonus(event) {
 
 function onChangeStorage(event) {
 	currencies.forEach(currency => {
-		localStorage.setItem("storage" + currency, $("#storage" + currency).val());
-		$("#storageTab" + currency).val($("#storage" + currency).val());
-		$("#labelStorage" + currency).text(Number($("#storage" + currency).val()).toLocaleString());
-		$("#labelStorageTab" + currency).text(Number($("#storage" + currency).val()).toLocaleString());
+		let value = $("#storage" + currency).val();
+		localStorage.setItem("storage" + currency, value);
+		$("#storageTab" + currency).val(value);
+		$("#labelStorage" + currency).text(Number(value).toLocaleString());
+		$("#labelStorageTab" + currency).text(Number(value).toLocaleString());
 	})
 }
 
 function onChangeStorageTab(event) {
 	currencies.forEach(currency => {
-		localStorage.setItem("storage" + currency, $("#storageTab" + currency).val());
-		$("#storage" + currency).val($("#storageTab" + currency).val());
-		$("#labelStorageTab" + currency).text(Number($("#storage" + currency).val()).toLocaleString());
-		$("#labelStorage" + currency).text(Number($("#storage" + currency).val()).toLocaleString());
+		let value = $("#storageTab" + currency).val();
+		localStorage.setItem("storage" + currency, value);
+		$("#storage" + currency).val(value);
+		$("#labelStorageTab" + currency).text(Number(value).toLocaleString());
+		$("#labelStorage" + currency).text(Number(value).toLocaleString());
 	})
 }
 
