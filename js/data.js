@@ -25,6 +25,10 @@ const petList = [
 	["Racoon"    , "Beast"   , 16],
 	["Deer"      , "Beast"   , 21],
 ];
+let petID = {};
+petList.forEach(pet => {
+	petID[pet[petList_ID]] = pet[petList_NAME];
+});
 
 const tintList_NAME            = 0;
 const tintList_PARENT          = 1;
@@ -129,7 +133,11 @@ const heroList = [
 	["Ninja"      , "Rare"      , "Wind"  , "Assassin" , ""                     ,  0],
 	["Jari"       , "Rare"      , "Wind"  , "Warrior"  , ""                     ,  2],
 	["Fang"       , "Rare"      , "Fire"  , "Assassin" , ""                     ,  1] 
-]
+];
+let heroID = {};
+heroList.forEach(hero => {
+	heroID[hero[heroList_ID]] = hero[heroList_NAME];
+});
 
 const lookUpDustRareEpicLegendary = [
 	[    25,     50,     100],
@@ -144,7 +152,7 @@ const lookUpDustRareEpicLegendary = [
 	[ 25000,  50000,  100000],
 	[ 62500, 125000,  250000],
 	[250000, 500000, 1000000]
-]
+];
 
 const lookUpMedalsTimeFeathers = [
 	[  0,       0,      0],
@@ -164,6 +172,8 @@ const lookUpMedalsTimeFeathers = [
 	[175, 1152000,      0]
 ];
 
+const lookUpEquipments_PRICE = 0;
+const lookUpEquipments_BONUS = 1;
 const lookUpEquipments = {
 	"Kimono" : [
 		[  50,   0],
@@ -423,4 +433,4 @@ const currencies = [
 	"Medal",
 	"Experience",
 	"Zen",
-]
+];

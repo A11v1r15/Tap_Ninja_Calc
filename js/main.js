@@ -132,8 +132,8 @@ function start() {
 		th.append(label);
 		let td0 = $("<td></td>");
 		let input = $("<input></input>").attr("type", "number")
-			.attr("min", 0).attr("max", lookUpEquipments[item][25][1])
-			.attr("step", lookUpEquipments[item][2][1] - lookUpEquipments[item][1][1])
+			.attr("min", 0).attr("max", lookUpEquipments[item][25][lookUpEquipments_BONUS])
+			.attr("step", lookUpEquipments[item][2][1] - lookUpEquipments[item][1][lookUpEquipments_BONUS])
 			.attr("id", "in" + item)
 			.attr("name", "in" + item)
 			.val(localStorageGetItem(item + "Bonus", 0));
@@ -309,6 +309,16 @@ function start() {
 		const reader = new FileReader();
 		reader.onload = function (e) {
 			importData(e.target.result);
+		};
+		reader.readAsText(file);
+	});
+	$("#importGameFile").on("change", function (event) {
+		const file = event.target.files[0];
+		if (!file) return;
+
+		const reader = new FileReader();
+		reader.onload = function (e) {
+			importGameData(e.target.result);
 		};
 		reader.readAsText(file);
 	});
@@ -523,10 +533,10 @@ function onChangeEquipmentBonus(event) {
 	let amberSpentTotal = 0;
 	Object.keys(lookUpEquipments).forEach(item => {
 		localStorage.setItem(item + "Bonus", $("#in" + item).val());
-		let step = lookUpEquipments[item][2][1] - lookUpEquipments[item][1][1];
+		let step = lookUpEquipments[item][2][lookUpEquipments_BONUS] - lookUpEquipments[item][1][lookUpEquipments_BONUS];
 		let lvl = (Number($("#in" + item).val()) * 10) / (step * 10);
 		lvlTotal += lvl;
-		let cost = lookUpEquipments[item][lvl][0];
+		let cost = lookUpEquipments[item][lvl][lookUpEquipments_PRICE];
 		let amber = calcAmber(item, lvl);
 		let amberSpent = calcAmberSpent(item, lvl);
 		amberTotal += amber;
@@ -755,7 +765,7 @@ function calcCumulatedExperience(level) {
 function calcAmber(item, lvl) {
 	let result = 0;
 	for (let s = Number(lvl); s < lookUpEquipments[item].length; s++) {
-		result += lookUpEquipments[item][s][0];
+		result += lookUpEquipments[item][s][lookUpEquipments_PRICE];
 	}
 	return result;
 }
@@ -763,7 +773,7 @@ function calcAmber(item, lvl) {
 function calcAmberSpent(item, lvl) {
 	let result = 0;
 	for (let s = 0; s < Number(lvl); s++) {
-		result += lookUpEquipments[item][s][0];
+		result += lookUpEquipments[item][s][lookUpEquipments_PRICE];
 	}
 	return result;
 }
@@ -934,7 +944,7 @@ function exportData() {
 
 		let lvl = 0;
 		for (let i = 0; i < lookUpEquipments[item].length; i++) {
-			if (lookUpEquipments[item][i][1] == bonus) {
+			if (lookUpEquipments[item][i][lookUpEquipments_BONUS] == bonus) {
 				lvl = i;
 				break;
 			}
@@ -1009,6 +1019,38 @@ function downloadJSON(content) {
 	a.click();
 
 	URL.revokeObjectURL(url);
+}
+
+function importGameData(csvString) {
+	let lines = csvString.split('\n');
+	lines.forEach(line => {
+		let cells = line.split(",");
+		if (line.startsWith("HERO")){
+			localStorage.setItem(heroID[Number(cells[1])]+"Stars", Number(cells[3]));
+			localStorage.setItem(heroID[Number(cells[1])]+"Level", Number(cells[4]));
+		}
+		if (line.startsWith("PET")){
+			localStorage.setItem(petID[Number(cells[1])]+"Stars", Number(cells[3]));
+			localStorage.setItem(petID[Number(cells[1])]+"Bond", Number(cells[4]));
+		}
+		if (line.startsWith("VIP_LEGENDARY_ITEM")){
+			console.log(cells);
+			for (i = 1; i < cells.length; i++){
+				let legendary = Object.keys(lookUpEquipments)[i-1];
+				localStorage.setItem(legendary + "Bonus", lookUpEquipments[legendary][Number(cells[i])][lookUpEquipments_BONUS]);
+			}
+		}
+	});
+	
+	location.reload();
+}
+
+function copyAndImportFile(event) {
+	let isWindows = navigator.userAgentData?.platform === "Windows"	|| navigator.userAgent.includes("Windows");
+	if (isWindows) {
+		navigator.clipboard.writeText("%USERPROFILE%\\AppData\\LocalLow\\Broken Glass\\Tap Ninja");
+	}
+	$('#importGameFile').click();
 }
 
 $(document).ready(start());
