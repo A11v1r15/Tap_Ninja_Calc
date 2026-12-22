@@ -234,7 +234,7 @@ function start() {
 		tintTable.append(tr);
 		if (tintList.indexOf(tint) == 21)
 			tintTable.append(header1);
-		if (tintList.indexOf(tint) == 30)
+		if (tintList.indexOf(tint) == 31)
 			tintTable.append(header2);
 	});
 	let totalTint = $("<tr class='header'><th>Total missing:</th><td id='outTotalTintEnemies'>NaN</td><td id='outTotalTintChallenges'>NaN</td><td id='outTotalTintAmber'>NaN</td><td id='outTotalTintDungeon'>NaN</td></tr>");
